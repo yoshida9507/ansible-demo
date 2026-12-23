@@ -1,20 +1,19 @@
 ---
 - name: Zabbix nginx recovery
   hosts: all
- 
+
   sources:
     - ansible.eda.webhook:
         host: 0.0.0.0
         port: 5000
- 
+
   rules:
     - name: Restart nginx when Zabbix detects failure
       condition: >
         event.payload.source == "zabbix" and
         event.payload.host == "nginx-server" and
         event.payload.event_value == "1"
- 
-  action:
-    run_workflow_template:
-      name: Approve and Restart Nginx
-      organization: Demo
+      action:
+        run_workflow_template:
+          name: Approve and Restart Nginx
+          organization: Demo
