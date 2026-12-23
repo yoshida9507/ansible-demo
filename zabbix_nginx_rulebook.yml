@@ -6,13 +6,15 @@
     - ansible.eda.webhook:
         host: 0.0.0.0
         port: 5000
+        filters:
+          - eda.builtin.print_event: {}
 
   rules:
     - name: Restart nginx when Zabbix detects failure
       condition: >
-        event.payload.source == "zabbix" and
-        event.payload.host == "nginx-server" and
-        event.payload.event_value == "1"
+        (event.payload.source == "zabbix" or event.source == "zabbix") and
+        (event.payload.host == "nginx-server" or event.host == "nginx-server") and
+        (event.payload.event_value == "1" or event.event_value == "1")
       action:
         run_workflow_template:
           name: Approve and Restart Nginx
