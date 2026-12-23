@@ -14,7 +14,7 @@
         event.payload.host == "nginx-server" and
         event.payload.event_value == "1"
  
-      action:
-        run_job_template:
-          name: Restart Nginx
-          organization: Demo
+  action:
+    run_workflow_template:
+      name: Approve and Restart Nginx
+      organization: Demo
